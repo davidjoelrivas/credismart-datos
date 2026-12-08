@@ -1,0 +1,191 @@
+{
+  "tasa_entrenamiento": 0.1757,
+  "H1": {
+    "tasas": [
+      {
+        "grupo": "NO_REPORTADO",
+        "cuotas": 148,
+        "tasa": 0.2973
+      },
+      {
+        "grupo": "AGRICULTOR_JORNALERO",
+        "cuotas": 1019,
+        "tasa": 0.2218
+      },
+      {
+        "grupo": "COMERCIANTE",
+        "cuotas": 1254,
+        "tasa": 0.1715
+      },
+      {
+        "grupo": "TRANSPORTE_SERVICIOS",
+        "cuotas": 524,
+        "tasa": 0.1508
+      },
+      {
+        "grupo": "EMPLEADO_PLANILLA",
+        "cuotas": 516,
+        "tasa": 0.1221
+      },
+      {
+        "grupo": "EMPLEADO_PUBLICO",
+        "cuotas": 209,
+        "tasa": 0.0861
+      }
+    ],
+    "prueba": {
+      "chi2": 54.3,
+      "gl": 5,
+      "p": 1.8490281825003839e-10,
+      "v_cramer": 0.122
+    }
+  },
+  "H2": {
+    "tasas": [
+      {
+        "grupo": "Vence 1-4 días antes del cobro",
+        "cuotas": 520,
+        "tasa": 0.2615
+      },
+      {
+        "grupo": "Ingreso variable o sin dato",
+        "cuotas": 1646,
+        "tasa": 0.1993
+      },
+      {
+        "grupo": "Vence 0-3 días después del cobro",
+        "cuotas": 1084,
+        "tasa": 0.1208
+      },
+      {
+        "grupo": "Otro momento",
+        "cuotas": 420,
+        "tasa": 0.119
+      }
+    ],
+    "prueba": {
+      "chi2": 58.3,
+      "gl": 2,
+      "p": 2.1630124791994854e-13,
+      "v_cramer": 0.17
+    }
+  },
+  "H3": {
+    "tasas": [
+      {
+        "grupo": "Cuota anterior sin pagar",
+        "cuotas": 753,
+        "tasa": 0.6109
+      },
+      {
+        "grupo": "Cuota anterior pagada",
+        "cuotas": 2917,
+        "tasa": 0.0634
+      }
+    ],
+    "prueba": {
+      "chi2": 1234.5,
+      "gl": 1,
+      "p": 1.9033940071234356e-270,
+      "v_cramer": 0.58
+    }
+  },
+  "H4": {
+    "carga": [
+      {
+        "grupo": "Q4 (alta)",
+        "cuotas": 917,
+        "tasa": 0.2475
+      },
+      {
+        "grupo": "Q3",
+        "cuotas": 905,
+        "tasa": 0.1923
+      },
+      {
+        "grupo": "Q2",
+        "cuotas": 915,
+        "tasa": 0.1432
+      },
+      {
+        "grupo": "Q1 (baja)",
+        "cuotas": 933,
+        "tasa": 0.1211
+      }
+    ],
+    "frecuencia": [
+      {
+        "grupo": "WEEKLY",
+        "cuotas": 2727,
+        "tasa": 0.2006
+      },
+      {
+        "grupo": "BIWEEKLY",
+        "cuotas": 692,
+        "tasa": 0.1171
+      },
+      {
+        "grupo": "MONTHLY",
+        "cuotas": 251,
+        "tasa": 0.0677
+      }
+    ],
+    "prueba_frecuencia": {
+      "chi2": 48.3,
+      "gl": 2,
+      "p": 3.266987025505874e-11,
+      "v_cramer": 0.115
+    },
+    "auc_monto_cuota_solo": 0.506,
+    "auc_carga_relativa_sola": 0.602
+  },
+  "H5": {
+    "tasas": [
+      {
+        "grupo": "SANTA_RITA",
+        "cuotas": 491,
+        "tasa": 0.2485
+      },
+      {
+        "grupo": "OTRA_ZONA",
+        "cuotas": 398,
+        "tasa": 0.2211
+      },
+      {
+        "grupo": "SAN_NICOLAS",
+        "cuotas": 1140,
+        "tasa": 0.1579
+      },
+      {
+        "grupo": "SANTA_ROSA",
+        "cuotas": 1015,
+        "tasa": 0.1567
+      },
+      {
+        "grupo": "NO_REPORTADO",
+        "cuotas": 115,
+        "tasa": 0.1565
+      },
+      {
+        "grupo": "COPAN_RUINAS",
+        "cuotas": 511,
+        "tasa": 0.1526
+      }
+    ],
+    "prueba_marginal": {
+      "chi2": 30.8,
+      "gl": 5,
+      "p": 1.0169323713637685e-05,
+      "v_cramer": 0.092
+    },
+    "lr_controlado": {
+      "estadistico": 21.47,
+      "gl": 5,
+      "p": 0.0006605705088883886
+    },
+    "wald_agrupado_cliente": {
+      "estadistico": 14.33,
+      "p": 0.013616982601970445
+    }
+  }
+}

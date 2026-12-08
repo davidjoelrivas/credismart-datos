@@ -1,0 +1,70 @@
+{
+  "corrida": "20261208-105424",
+  "filas_origen": {
+    "clientes": 408,
+    "prestamos": 681,
+    "cuotas": 6797,
+    "pagos": 6530
+  },
+  "filas_limpias": {
+    "clientes": 400,
+    "prestamos": 666,
+    "cuotas": 6647,
+    "pagos": 6262
+  },
+  "rechazos_por_motivo": [
+    {
+      "tabla": "clientes",
+      "motivo": "DUPLICADO",
+      "filas": 8
+    },
+    {
+      "tabla": "cuotas",
+      "motivo": "DUPLICADO",
+      "filas": 133
+    },
+    {
+      "tabla": "cuotas",
+      "motivo": "INTEGRIDAD",
+      "filas": 17
+    },
+    {
+      "tabla": "pagos",
+      "motivo": "DUPLICADO",
+      "filas": 128
+    },
+    {
+      "tabla": "pagos",
+      "motivo": "FECHA_INCOHERENTE",
+      "filas": 38
+    },
+    {
+      "tabla": "pagos",
+      "motivo": "INTEGRIDAD",
+      "filas": 19
+    },
+    {
+      "tabla": "pagos",
+      "motivo": "PAGO_DOBLE",
+      "filas": 64
+    },
+    {
+      "tabla": "pagos",
+      "motivo": "PRESTAMO_RECHAZADO",
+      "filas": 19
+    },
+    {
+      "tabla": "prestamos",
+      "motivo": "DUPLICADO",
+      "filas": 13
+    },
+    {
+      "tabla": "prestamos",
+      "motivo": "MONTO_NEGATIVO",
+      "filas": 2
+    }
+  ],
+  "cuotas_con_etiqueta": 6008,
+  "tasa_atraso_7d": 0.1664,
+  "cargado_en_postgres": false
+}

@@ -1,0 +1,549 @@
+{
+  "loans": [
+    {
+      "id": "l1",
+      "code": "PR-0001",
+      "borrowerId": "b1",
+      "borrowerName": "Luis Enrique Ordóñez",
+      "status": "PAID_OFF",
+      "principalCents": 250000,
+      "installments": 4,
+      "disbursedOn": "2026-10-12",
+      "approvedOn": "2026-10-12",
+      "terms": {
+        "rateBp": 500,
+        "ratePeriod": "MONTHLY",
+        "paymentFrequency": "WEEKLY",
+        "interestMethod": "FLAT",
+        "startDate": "2026-10-12"
+      },
+      "installmentsDetail": [
+        {
+          "number": 1,
+          "dueDate": "2026-10-19",
+          "principalDueCents": 62500,
+          "interestDueCents": 3125
+        },
+        {
+          "number": 2,
+          "dueDate": "2026-10-26",
+          "principalDueCents": 62500,
+          "interestDueCents": 3125
+        },
+        {
+          "number": 3,
+          "dueDate": "2026-11-02",
+          "principalDueCents": 62500,
+          "interestDueCents": 3125
+        },
+        {
+          "number": 4,
+          "dueDate": "2026-11-09",
+          "principalDueCents": 62500,
+          "interestDueCents": 3125
+        }
+      ],
+      "payments": [
+        {
+          "id": "l1-p1",
+          "amountCents": 65625,
+          "method": "CASH",
+          "receivedOn": "2026-10-19",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l1-p2",
+          "amountCents": 65625,
+          "method": "CASH",
+          "receivedOn": "2026-10-26",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l1-p3",
+          "amountCents": 65625,
+          "method": "CASH",
+          "receivedOn": "2026-11-02",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l1-p4",
+          "amountCents": 65625,
+          "method": "CASH",
+          "receivedOn": "2026-11-09",
+          "isReversal": false,
+          "reversesPaymentId": null
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "code": "PR-0002",
+      "borrowerId": "b2",
+      "borrowerName": "Pedro Antonio Zelaya",
+      "status": "ACTIVE",
+      "principalCents": 600000,
+      "installments": 6,
+      "disbursedOn": "2026-10-28",
+      "approvedOn": "2026-10-28",
+      "terms": {
+        "rateBp": 500,
+        "ratePeriod": "MONTHLY",
+        "paymentFrequency": "WEEKLY",
+        "interestMethod": "FLAT",
+        "startDate": "2026-10-28"
+      },
+      "installmentsDetail": [
+        {
+          "number": 1,
+          "dueDate": "2026-11-04",
+          "principalDueCents": 100000,
+          "interestDueCents": 7500
+        },
+        {
+          "number": 2,
+          "dueDate": "2026-11-11",
+          "principalDueCents": 100000,
+          "interestDueCents": 7500
+        },
+        {
+          "number": 3,
+          "dueDate": "2026-11-18",
+          "principalDueCents": 100000,
+          "interestDueCents": 7500
+        },
+        {
+          "number": 4,
+          "dueDate": "2026-11-25",
+          "principalDueCents": 100000,
+          "interestDueCents": 7500
+        },
+        {
+          "number": 5,
+          "dueDate": "2026-12-02",
+          "principalDueCents": 100000,
+          "interestDueCents": 7500
+        },
+        {
+          "number": 6,
+          "dueDate": "2026-12-09",
+          "principalDueCents": 100000,
+          "interestDueCents": 7500
+        }
+      ],
+      "payments": [
+        {
+          "id": "l2-p1",
+          "amountCents": 107500,
+          "method": "CASH",
+          "receivedOn": "2026-11-04",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l2-p2",
+          "amountCents": 107500,
+          "method": "CASH",
+          "receivedOn": "2026-11-11",
+          "isReversal": false,
+          "reversesPaymentId": null
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "code": "PR-0003",
+      "borrowerId": "b3",
+      "borrowerName": "Gloria Isabel Sandoval",
+      "status": "ACTIVE",
+      "principalCents": 1200000,
+      "installments": 4,
+      "disbursedOn": "2026-10-20",
+      "approvedOn": "2026-10-20",
+      "terms": {
+        "rateBp": 400,
+        "ratePeriod": "MONTHLY",
+        "paymentFrequency": "MONTHLY",
+        "interestMethod": "DECLINING",
+        "startDate": "2026-10-20"
+      },
+      "installmentsDetail": [
+        {
+          "number": 1,
+          "dueDate": "2026-11-20",
+          "principalDueCents": 282588,
+          "interestDueCents": 48000
+        },
+        {
+          "number": 2,
+          "dueDate": "2026-12-20",
+          "principalDueCents": 293892,
+          "interestDueCents": 36696
+        },
+        {
+          "number": 3,
+          "dueDate": "2027-01-20",
+          "principalDueCents": 305647,
+          "interestDueCents": 24941
+        },
+        {
+          "number": 4,
+          "dueDate": "2027-02-20",
+          "principalDueCents": 317873,
+          "interestDueCents": 12715
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "l4",
+      "code": "PR-0004",
+      "borrowerId": "b4",
+      "borrowerName": "Carlos Alberto Reyes",
+      "status": "ACTIVE",
+      "principalCents": 500000,
+      "installments": 8,
+      "disbursedOn": "2026-11-04",
+      "approvedOn": "2026-11-04",
+      "terms": {
+        "rateBp": 400,
+        "ratePeriod": "MONTHLY",
+        "paymentFrequency": "WEEKLY",
+        "interestMethod": "DECLINING",
+        "startDate": "2026-11-04"
+      },
+      "installmentsDetail": [
+        {
+          "number": 1,
+          "dueDate": "2026-11-11",
+          "principalDueCents": 60345,
+          "interestDueCents": 5000
+        },
+        {
+          "number": 2,
+          "dueDate": "2026-11-18",
+          "principalDueCents": 60948,
+          "interestDueCents": 4397
+        },
+        {
+          "number": 3,
+          "dueDate": "2026-11-25",
+          "principalDueCents": 61558,
+          "interestDueCents": 3787
+        },
+        {
+          "number": 4,
+          "dueDate": "2026-12-02",
+          "principalDueCents": 62174,
+          "interestDueCents": 3171
+        },
+        {
+          "number": 5,
+          "dueDate": "2026-12-09",
+          "principalDueCents": 62795,
+          "interestDueCents": 2550
+        },
+        {
+          "number": 6,
+          "dueDate": "2026-12-16",
+          "principalDueCents": 63423,
+          "interestDueCents": 1922
+        },
+        {
+          "number": 7,
+          "dueDate": "2026-12-23",
+          "principalDueCents": 64057,
+          "interestDueCents": 1288
+        },
+        {
+          "number": 8,
+          "dueDate": "2026-12-30",
+          "principalDueCents": 64700,
+          "interestDueCents": 647
+        }
+      ],
+      "payments": [
+        {
+          "id": "l4-p1",
+          "amountCents": 65345,
+          "method": "TRANSFER",
+          "receivedOn": "2026-11-11",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l4-p2",
+          "amountCents": 65345,
+          "method": "TRANSFER",
+          "receivedOn": "2026-11-18",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l4-p3",
+          "amountCents": 65345,
+          "method": "TRANSFER",
+          "receivedOn": "2026-11-25",
+          "isReversal": false,
+          "reversesPaymentId": null
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "code": "PR-0005",
+      "borrowerId": "b5",
+      "borrowerName": "Ana Patricia Mejía",
+      "status": "ACTIVE",
+      "principalCents": 2000000,
+      "installments": 6,
+      "disbursedOn": "2026-11-02",
+      "approvedOn": "2026-11-02",
+      "terms": {
+        "rateBp": 300,
+        "ratePeriod": "MONTHLY",
+        "paymentFrequency": "MONTHLY",
+        "interestMethod": "INTEREST_ONLY",
+        "startDate": "2026-11-02"
+      },
+      "installmentsDetail": [
+        {
+          "number": 1,
+          "dueDate": "2026-12-02",
+          "principalDueCents": 0,
+          "interestDueCents": 60000
+        },
+        {
+          "number": 2,
+          "dueDate": "2027-01-02",
+          "principalDueCents": 0,
+          "interestDueCents": 60000
+        },
+        {
+          "number": 3,
+          "dueDate": "2027-02-02",
+          "principalDueCents": 0,
+          "interestDueCents": 60000
+        },
+        {
+          "number": 4,
+          "dueDate": "2027-03-02",
+          "principalDueCents": 0,
+          "interestDueCents": 60000
+        },
+        {
+          "number": 5,
+          "dueDate": "2027-04-02",
+          "principalDueCents": 0,
+          "interestDueCents": 60000
+        },
+        {
+          "number": 6,
+          "dueDate": "2027-05-02",
+          "principalDueCents": 2000000,
+          "interestDueCents": 60000
+        }
+      ],
+      "payments": []
+    },
+    {
+      "id": "l6",
+      "code": "PR-0006",
+      "borrowerId": "b6",
+      "borrowerName": "José Ramón Aguilar",
+      "status": "ACTIVE",
+      "principalCents": 1000000,
+      "installments": 4,
+      "disbursedOn": "2026-11-07",
+      "approvedOn": "2026-11-07",
+      "terms": {
+        "rateBp": 500,
+        "ratePeriod": "MONTHLY",
+        "paymentFrequency": "BIWEEKLY",
+        "interestMethod": "FLAT",
+        "startDate": "2026-11-07"
+      },
+      "installmentsDetail": [
+        {
+          "number": 1,
+          "dueDate": "2026-11-22",
+          "principalDueCents": 250000,
+          "interestDueCents": 25000
+        },
+        {
+          "number": 2,
+          "dueDate": "2026-12-14",
+          "principalDueCents": 250000,
+          "interestDueCents": 25000
+        },
+        {
+          "number": 3,
+          "dueDate": "2026-12-29",
+          "principalDueCents": 250000,
+          "interestDueCents": 25000
+        },
+        {
+          "number": 4,
+          "dueDate": "2027-01-13",
+          "principalDueCents": 250000,
+          "interestDueCents": 25000
+        }
+      ],
+      "payments": [
+        {
+          "id": "l6-p1",
+          "amountCents": 275000,
+          "method": "CASH",
+          "receivedOn": "2026-11-22",
+          "isReversal": false,
+          "reversesPaymentId": null
+        }
+      ]
+    },
+    {
+      "id": "l7",
+      "code": "PR-0007",
+      "borrowerId": "b7",
+      "borrowerName": "Marvin Josué Villalta",
+      "status": "ACTIVE",
+      "principalCents": 400000,
+      "installments": 4,
+      "disbursedOn": "2026-11-10",
+      "approvedOn": "2026-11-10",
+      "terms": {
+        "rateBp": 500,
+        "ratePeriod": "MONTHLY",
+        "paymentFrequency": "WEEKLY",
+        "interestMethod": "FLAT",
+        "startDate": "2026-11-10"
+      },
+      "installmentsDetail": [
+        {
+          "number": 1,
+          "dueDate": "2026-11-17",
+          "principalDueCents": 100000,
+          "interestDueCents": 5000
+        },
+        {
+          "number": 2,
+          "dueDate": "2026-11-24",
+          "principalDueCents": 100000,
+          "interestDueCents": 5000
+        },
+        {
+          "number": 3,
+          "dueDate": "2026-12-01",
+          "principalDueCents": 100000,
+          "interestDueCents": 5000
+        },
+        {
+          "number": 4,
+          "dueDate": "2026-12-08",
+          "principalDueCents": 100000,
+          "interestDueCents": 5000
+        }
+      ],
+      "payments": [
+        {
+          "id": "l7-p1",
+          "amountCents": 105000,
+          "method": "CASH",
+          "receivedOn": "2026-11-17",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l7-p2",
+          "amountCents": 105000,
+          "method": "CASH",
+          "receivedOn": "2026-11-26",
+          "isReversal": false,
+          "reversesPaymentId": null
+        },
+        {
+          "id": "l7-p3",
+          "amountCents": 105000,
+          "method": "CASH",
+          "receivedOn": "2026-12-01",
+          "isReversal": false,
+          "reversesPaymentId": null
+        }
+      ]
+    }
+  ],
+  "borrowers": [
+    {
+      "id": "b1",
+      "fullName": "Luis Enrique Ordóñez",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-02T12:00:00Z"
+    },
+    {
+      "id": "b2",
+      "fullName": "Pedro Antonio Zelaya",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-03T12:00:00Z"
+    },
+    {
+      "id": "b3",
+      "fullName": "Gloria Isabel Sandoval",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-04T12:00:00Z"
+    },
+    {
+      "id": "b4",
+      "fullName": "Carlos Alberto Reyes",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-05T12:00:00Z"
+    },
+    {
+      "id": "b5",
+      "fullName": "Ana Patricia Mejía",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-06T12:00:00Z"
+    },
+    {
+      "id": "b6",
+      "fullName": "José Ramón Aguilar",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-07T12:00:00Z"
+    },
+    {
+      "id": "b7",
+      "fullName": "Marvin Josué Villalta",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-08T12:00:00Z"
+    },
+    {
+      "id": "b8",
+      "fullName": "Rosa Elena Castellanos",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-09T12:00:00Z"
+    },
+    {
+      "id": "b9",
+      "fullName": "Daniela Suyapa Cruz",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-10T12:00:00Z"
+    },
+    {
+      "id": "b10",
+      "fullName": "Wilmer Antonio Ponce",
+      "nationalIdMasked": "****-****-*****",
+      "status": "ACTIVE",
+      "createdOn": "2026-10-11T12:00:00Z"
+    }
+  ],
+  "nota": "Réplica de la cartera de ejemplo de CrediSmart (db:reiniciar, corte 1 dic 2026)."
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrediSmart · Alerta temprana de atraso</title>
+<meta name="claude:search" content="Tablero de cobranza para prestamistas: muestra qué cuotas tienen mayor probabilidad de pagarse con más de 7 días de atraso, con nivel de riesgo, razones y la acción recomendada, y compara el resultado contra la guía de riesgo actual del sistema. Incluye curva de ganancia, valor estimado por mes, calidad de datos e hipótesis del análisis. Es un dashboard de riesgo crediticio y priorización de cobranza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: un informe de cobranza para el prestamista: claro, sobrio, sin adornos.
+   IDEA: la hoja de ruta del día de un cobrador, impresa como reporte financiero.
+   PICTURE: la agenda de cuotas ordenada por riesgo, y una curva de ganancia con etiquetas directas.
+   COLOUR and TYPE: blanco, tinta casi negra, un solo azul para el modelo, grises para lo demás, amarillo solo detrás de la cifra clave. Manrope.
+   LAYOUT: cifra clave y agenda arriba; resultados; datos y método al final. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1318);--ink:light-dark(#101418,#e9ebee);--slate:light-dark(#5b6573,#9aa3ae);--line:light-dark(#e3e6ea,#272d35);
+  --soft:light-dark(#f5f6f8,#161b22);--accent:light-dark(#1f5fd1,#77a6f5);--gris:light-dark(#7d8794,#8d96a1);--gris2:light-dark(#c3c9d1,#4b535e);
+  --alto:light-dark(#b42318,#ff8a7f);--alto-bg:light-dark(#fdecea,#3a1d1b);--medio:light-dark(#915a00,#f3b955);--medio-bg:light-dark(#fff3dc,#352a14);
+  --bajo:light-dark(#2b6e31,#7fd08a);--bajo-bg:light-dark(#e9f5ea,#17301b);--amarillo:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:700}
+p{margin:0}.muted{color:var(--slate)}.small{font-size:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.sub{color:var(--slate);max-width:760px;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="wrap" style="padding-top:28px">
+<style>
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;font-size:14px;color:var(--slate);margin-bottom:28px}
+.top b{color:var(--ink)}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:var(--slate);text-decoration:none;font-weight:600}.nav a:hover{color:var(--ink)}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:30px 0 36px}
+.cifra .v{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.cifra.clave .v{display:inline-block;background:var(--amarillo);color:#101418;padding:4px 10px;border-radius:6px}
+.cifra .t{margin-top:10px;font-weight:600}.cifra .c{margin-top:4px;font-size:14px;color:var(--slate)}
+@media(max-width:760px){.cifras{grid-template-columns:1fr;gap:20px}}
+</style>
+<div class="top"><span><b>CrediSmart</b> · Alerta temprana de atraso</span>
+<nav class="nav"><a href="#agenda">Agenda</a><a href="#resultados">Resultados</a><a href="#metodo">Datos y método</a></nav></div>
+<h1 id="titular">Llamando a 3 de cada 10 clientes, se anticipan 3 de cada 4 atrasos</h1>
+<p class="sub" id="bajada"></p>
+<div class="cifras" id="cifras"></div>
+</header>
+
+<section id="agenda"><div class="wrap">
+<style>
+.ctrl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.chips button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--slate);padding:9px 14px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.chips button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cuenta{margin-left:auto;font-size:14px;color:var(--slate)}
+.tabla{width:100%;border-collapse:collapse;font-size:15px}
+.tabla th{text-align:left;font-size:13px;font-weight:600;color:var(--slate);padding:10px 12px;border-bottom:1px solid var(--ink)}
+.tabla td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabla th.r,.tabla td.r{text-align:right}
+.riesgo{display:flex;flex-direction:column;gap:6px;min-width:128px}
+.riesgo .p{font-size:22px;font-weight:800;line-height:1}
+.barra{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.barra i{display:block;height:100%;border-radius:3px}
+.nivel{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;width:max-content}
+.ALTO{color:var(--alto);background:var(--alto-bg)}.MEDIO{color:var(--medio);background:var(--medio-bg)}.BAJO{color:var(--bajo);background:var(--bajo-bg)}
+.porque{margin:0;padding:0;list-style:none}.porque li{margin:0 0 2px}.porque li:first-child{font-weight:600}
+.quien b{display:block;white-space:nowrap}.quien span{display:block;font-size:13px;color:var(--slate);white-space:nowrap}
+.c-riesgo{width:132px}.c-quien{width:170px}.c-vence{width:92px}.c-cuota{width:108px}.c-accion{width:230px}
+.tabla td.num{white-space:nowrap}
+.mas{margin-top:14px;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+.vacio{padding:28px;color:var(--slate);text-align:center}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.tabla,.tabla tbody{display:block}.tabla colgroup,.tabla thead{display:none}.tabla tr{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .tabla td{border:0;padding:2px 0}.tabla td.r{text-align:left}.tabla td.full{grid-column:1/-1}.cuenta{margin-left:0;width:100%}}
+</style>
+<h2 id="agenda-titulo"></h2>
+<p class="sub">Cuotas que vencen en los próximos 7 días, de mayor a menor probabilidad de pagarse con más de 7 días de atraso. El nivel decide la acción; la decisión final es del prestamista.</p>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Cartera"><button id="f-sint" aria-pressed="true">Cartera de ejemplo · 400 clientes</button><button id="f-cs" aria-pressed="false">Cartera demo de CrediSmart</button></div>
+<div class="chips" role="group" aria-label="Nivel"><button data-n="TODOS" aria-pressed="true">Todas</button><button data-n="ALTO" aria-pressed="false">Alto</button><button data-n="MEDIO" aria-pressed="false">Medio</button><button data-n="BAJO" aria-pressed="false">Bajo</button></div>
+<span class="cuenta" id="cuenta"></span>
+</div>
+<div class="scroll"><table class="tabla" id="tabla-agenda"><colgroup><col class="c-riesgo"><col class="c-quien"><col class="c-vence"><col class="c-cuota"><col><col class="c-accion"></colgroup><thead><tr><th>Riesgo de atraso</th><th>Cliente</th><th>Vence</th><th class="r">Cuota</th><th>Por qué</th><th>Qué hacer</th></tr></thead><tbody></tbody></table></div>
+<button class="mas" id="mas" hidden></button>
+<p class="small muted" id="nota-agenda" style="margin-top:12px"></p>
+</div></section>
+
+<section id="resultados"><div class="wrap">
+<style>
+.dos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;margin-top:24px}
+@media(max-width:900px){.dos{grid-template-columns:1fr}}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Manrope,system-ui,sans-serif}
+.hbars{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.hb{display:grid;grid-template-columns:118px minmax(0,1fr) 56px;align-items:center;gap:12px;font-size:15px}
+.hb .tr{height:22px;background:var(--soft);border-radius:4px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:4px}
+.hb .v{font-weight:800;text-align:right}
+.bloque{margin-top:36px}
+.tip{position:fixed;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12);display:none;z-index:9;line-height:1.5}
+.esc{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}.esc th{white-space:nowrap;text-align:left;font-size:13px;color:var(--slate);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--ink)}
+.esc td{padding:10px;border-bottom:1px solid var(--line)}.esc .r{text-align:right}.esc tr.fuerte td{font-weight:700}
+</style>
+<h2 id="res-titulo"></h2>
+<p class="sub">Medido en seis meses de cuotas que el modelo nunca vio (mayo a octubre de 2026). La comparación es contra la Guía de riesgo que CrediSmart ya muestra hoy.</p>
+<div class="dos">
+<div><h3>Atrasos alcanzados según cuántas cuotas se contactan</h3><p class="small muted">Pase el cursor o toque la gráfica para ver los valores.</p><div class="fig" id="g-ganancia" role="img" aria-label="Curva de ganancia acumulada"></div></div>
+<div>
+<h3>Para llegar al 60 % de los atrasos hay que contactar a…</h3>
+<div class="hbars" id="hb-60"></div>
+<h3 style="margin-top:34px">¿Se cumple la probabilidad?</h3>
+<p class="small muted">Porcentaje de cuotas que realmente se atrasaron, por nivel.</p>
+<div class="hbars" id="hb-nivel"></div>
+</div>
+</div>
+<div class="bloque">
+<h3 id="valor-titulo"></h3>
+<p class="small muted">La efectividad de una llamada preventiva no está medida: por eso se muestran tres escenarios. Medirla es la primera recomendación (piloto con grupo de control).</p>
+<div class="scroll"><table class="esc" id="t-valor"></table></div>
+</div>
+</div></section>
+
+<section id="metodo"><div class="wrap">
+<style>
+.tres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:20px}
+@media(max-width:900px){.tres{grid-template-columns:1fr}}
+.hip{list-style:none;margin:12px 0 0;padding:0}.hip li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hip b{display:block}.hip .ok{font-size:13px;font-weight:700;color:var(--bajo)}.hip .parcial{font-size:13px;font-weight:700;color:var(--medio)}
+footer{padding:28px 0 48px;color:var(--slate);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<h2>Datos y método</h2>
+<p class="sub">Datos simulados con las reglas de negocio de CrediSmart (400 clientes, 18 meses), como permite el proyecto. Un proceso ETL los limpia y los carga en PostgreSQL; una regresión logística estima la probabilidad con lo que se sabía tres días antes de cada vencimiento.</p>
+<div class="tres">
+<div><h3>Comparación de métodos (periodo de prueba)</h3><div class="scroll"><table class="esc" id="t-metodos"></table></div><p class="small muted" style="margin-top:10px">“Al 10 %” y “Al 30 %”: atrasos alcanzados llamando a ese porcentaje de las cuotas, de mayor a menor riesgo.</p>
+<h3 class="bloque">Lo que mostró el análisis exploratorio</h3><ul class="hip" id="hip"></ul></div>
+<div><h3 id="cal-titulo">Calidad de datos: errores sembrados contra detectados</h3><div class="scroll"><table class="esc" id="t-calidad"></table></div><p class="small muted" id="nota-calidad" style="margin-top:10px"></p>
+<h3 class="bloque">Equidad: con y sin zona y perfil laboral</h3><div class="scroll"><table class="esc" id="t-equidad"></table></div><p class="small muted" id="nota-equidad" style="margin-top:10px"></p></div>
+</div>
+</div></section>
+<footer class="wrap">Proyecto final de Ciencia de Datos II · David Joel Rivas Ortega · Código, datos y cuadernos en el repositorio credismart-datos.</footer>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const D = /*__DATOS__*/null;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pc = (v, d = 0) => (100 * v).toFixed(d) + " %";
+const L = (v) => "L " + Number(v).toLocaleString("es-HN", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const L2 = (v) => "L " + Number(v).toLocaleString("es-HN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+const fecha = (s) => { const [a, m, d] = s.split("-").map(Number); const f = new Date(a, m - 1, d); return `${DIAS[f.getDay()]} ${d} ${MESES[m - 1]}`; };
+const NIV = { ALTO: "Alto", MEDIO: "Medio", BAJO: "Bajo" }, GUIA = { HIGH: "alto", MEDIUM: "medio", LOW: "bajo", NO_HISTORY: "sin historial" };
+const COLOR_NIV = { ALTO: "var(--alto)", MEDIO: "var(--medio)", BAJO: "var(--bajo)" };
+const r = D.metricas, v = D.valor, mf = r.metricas_prueba["Modelo final"], guiaM = r.metricas_prueba["Guía de riesgo actual (CrediSmart)"];
+const comp = Object.fromEntries(v.comparacion.map((c) => [c.metodo, c]));
+const cModelo = comp["Modelo (regresión logística)"], cGuia = comp["Guía de riesgo actual (CrediSmart)"], cAzar = comp["Al azar"];
+const tip = $("#tip");
+const verTip = (e, html) => { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10) + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+const ocultarTip = () => { tip.style.display = "none"; };
+
+// ---------- Encabezado ----------
+$("#bajada").textContent = `Tres días antes de cada vencimiento, CrediSmart puede decirle al prestamista qué cuotas tienen más riesgo de atrasarse, por qué y qué hacer. Con la Guía de riesgo actual llegaría al ${pc(guiaM.ganancia_30)} de los atrasos con el mismo esfuerzo.`;
+const esc25 = v.escenarios.find((x) => x.efectividad_supuesta === 0.25);
+$("#cifras").innerHTML = [
+  ["clave", pc(mf.ganancia_30), "de los atrasos se anticipan llamando al 30 % de las cuotas", `Con la Guía actual: ${pc(guiaM.ganancia_30)} · al azar: ${pc(cAzar.porcentaje_capturado / 100)}`],
+  ["", pc(cModelo.contactos_para_capturar_60), "de las cuotas basta contactar para llegar al 60 % de los atrasos", `Con la Guía actual: ${pc(cGuia.contactos_para_capturar_60)} · al azar: ${pc(cAzar.contactos_para_capturar_60)}`],
+  ["", "L " + (Math.round(esc25.lempiras_que_llegan_a_tiempo_mes / 100) * 100).toLocaleString("es-HN"), "al mes llegarían a tiempo", `Si una llamada evita 1 de cada 4 atrasos (supuesto). Atraso de más de 7 días: ${esc25.tasa_atraso_7d_antes} % → ${esc25.tasa_atraso_7d_despues} %`],
+].map(([k, a, b, c]) => `<div class="cifra ${k}"><div class="v num">${esc(a)}</div><p class="t">${esc(b)}</p><p class="c">${esc(c)}</p></div>`).join("");
+
+// ---------- Agenda ----------
+let fuente = "sint", nivel = "TODOS", todasVisibles = false;
+const LIMITE = 12;
+const filas = () => (fuente === "sint" ? D.agenda : D.agenda_cs);
+function pintarAgenda() {
+  const todas = filas();
+  const conteo = { ALTO: 0, MEDIO: 0, BAJO: 0 }; todas.forEach((f) => conteo[f.nivel]++);
+  $("#agenda-titulo").textContent = conteo.ALTO
+    ? `${conteo.ALTO === 1 ? "1 cuota" : conteo.ALTO + " cuotas"} en riesgo alto esta semana: empiece por ${conteo.ALTO === 1 ? "ella" : "ellas"}`
+    : "Ninguna cuota en riesgo alto esta semana";
+  const filtradas = todas.filter((f) => nivel === "TODOS" || f.nivel === nivel);
+  const datos = todasVisibles ? filtradas : filtradas.slice(0, LIMITE);
+  const mas = $("#mas");
+  mas.hidden = filtradas.length <= LIMITE;
+  mas.textContent = todasVisibles ? "Mostrar solo las primeras" : `Ver las ${filtradas.length} cuotas`;
+  $("#cuenta").textContent = `${todas.length} cuotas · Alto ${conteo.ALTO} · Medio ${conteo.MEDIO} · Bajo ${conteo.BAJO}`;
+  const cs = fuente === "cs";
+  $("#tabla-agenda tbody").innerHTML = datos.length ? datos.map((f) => {
+    const cliente = cs ? `<b>${esc(f.cliente)}</b><span>${esc(f.prestamo)}, cuota ${esc(f.numero_cuota)}</span>`
+      : `<b>Cliente ${String(f.id_cliente).padStart(3, "0")}</b><span>PR-${String(f.id_prestamo).padStart(4, "0")}, cuota ${esc(f.numero_cuota)}</span>`;
+    return `<tr><td><div class="riesgo"><span class="p num">${pc(f.probabilidad)}</span><div class="barra"><i style="width:${(100 * f.probabilidad).toFixed(1)}%;background:${COLOR_NIV[f.nivel]}"></i></div><span class="nivel ${f.nivel}">${NIV[f.nivel]}</span></div></td>
+      <td class="quien">${cliente}<span>Guía actual: ${esc(GUIA[f.guia_riesgo] || f.guia_riesgo)}</span></td>
+      <td class="num">${fecha(f.fecha_vencimiento)}</td><td class="r num">${L2(f.monto_cuota)}</td>
+      <td class="full"><ul class="porque">${f.razones.slice(0, 2).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></td><td class="full">${esc(f.accion_recomendada)}</td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="vacio">No hay cuotas en este nivel.</td></tr>`;
+  $("#nota-agenda").textContent = cs
+    ? "Cartera de demostración de CrediSmart (la que trae su modo de prueba), en el mismo formato que entrega su API de solo lectura y calificada con fecha 8 de diciembre de 2026. La lectura en vivo del sistema publicado se activa al crear la clave de API. Como CrediSmart aún no guarda perfil ni zona del cliente, se usa la versión del modelo que solo mira el historial."
+    : "Cartera de ejemplo de 400 clientes (datos simulados), calificada con fecha 31 de octubre de 2026.";
+}
+$("#mas").onclick = () => { todasVisibles = !todasVisibles; pintarAgenda(); };
+$("#f-sint").onclick = () => { fuente = "sint"; $("#f-sint").setAttribute("aria-pressed", "true"); $("#f-cs").setAttribute("aria-pressed", "false"); pintarAgenda(); };
+$("#f-cs").onclick = () => { fuente = "cs"; $("#f-cs").setAttribute("aria-pressed", "true"); $("#f-sint").setAttribute("aria-pressed", "false"); pintarAgenda(); };
+document.querySelectorAll(".chips button").forEach((b) => b.onclick = () => { document.querySelectorAll(".chips button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); nivel = b.dataset.n; pintarAgenda(); });
+pintarAgenda();
+
+// ---------- Resultados ----------
+$("#res-titulo").textContent = `Con el mismo esfuerzo, el modelo llega a ${pc(mf.ganancia_30)} de los atrasos; la Guía actual, a ${pc(guiaM.ganancia_30)}`;
+const SERIES = [
+  { k: "Regresión logística", n: "Modelo", c: "var(--accent)", w: 3 },
+  { k: "Guía de riesgo actual (CrediSmart)", n: "Guía actual", c: "var(--gris)", w: 2 },
+  { k: "Al azar", n: "Al azar", c: "var(--gris2)", w: 2, dash: true },
+].map((s) => ({ ...s, pts: [[0, 0], ...r.curvas_ganancia[s.k].map((p) => [p.contactado, p.capturado])] }));
+const fig = $("#g-ganancia");
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); fig.appendChild(svg);
+function dibujar() {
+  const W = fig.clientWidth, H = fig.clientHeight, estrecho = W < 520;
+  const M = { l: 44, r: 16, t: 18, b: 40 };
+  const x = (t) => M.l + t * (W - M.l - M.r), y = (t) => H - M.b - t * (H - M.t - M.b);
+  let s = "";
+  for (let t = 0; t <= 1.0001; t += 0.25) {
+    s += `<line x1="${M.l}" x2="${W - M.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${M.l - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--slate)">${Math.round(100 * t)} %</text>`;
+    s += `<text x="${x(t)}" y="${H - M.b + 20}" text-anchor="middle" font-size="12" fill="var(--slate)">${Math.round(100 * t)} %</text>`;
+  }
+  s += `<line x1="${x(0.3)}" x2="${x(0.3)}" y1="${y(0)}" y2="${y(1)}" stroke="var(--slate)" stroke-dasharray="3 4"/>`;
+  [...SERIES].reverse().forEach((se) => { s += `<path d="${se.pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${se.c}" stroke-width="${se.w}" ${se.dash ? 'stroke-dasharray="6 5"' : ""} stroke-linejoin="round"/>`; });
+  const yM = y(mf.ganancia_30), yG = y(guiaM.ganancia_30);
+  s += `<circle cx="${x(0.3)}" cy="${yM}" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><circle cx="${x(0.3)}" cy="${yG}" r="5" fill="var(--gris)" stroke="var(--bg)" stroke-width="2"/>`;
+  s += `<text x="${x(0.3) - 10}" y="${yM - 12}" text-anchor="end" font-size="13" font-weight="800" fill="var(--accent)">Modelo ${pc(mf.ganancia_30)}</text>`;
+  s += estrecho
+    ? `<text x="${x(0.3) + 10}" y="${yG + 20}" font-size="13" font-weight="700" fill="var(--gris)"><tspan>Guía actual</tspan><tspan x="${x(0.3) + 10}" dy="16">${pc(guiaM.ganancia_30)}</tspan></text>`
+    : `<text x="${x(0.3) + 10}" y="${yG + 20}" font-size="13" font-weight="700" fill="var(--gris)">Guía actual ${pc(guiaM.ganancia_30)}</text>`;
+  const azar = SERIES[2].pts.find((p) => p[0] >= 0.62);
+  s += `<text x="${x(azar[0])}" y="${y(azar[1]) + 24}" font-size="13" font-weight="600" fill="var(--slate)">Al azar</text>`;
+  s += `<text x="${x(0.3) + 6}" y="${M.t + 2}" font-size="12" fill="var(--slate)" dy="-4">Llamando al 30 %</text>`;
+  s += `<text x="${(M.l + W - M.r) / 2}" y="${H - 4}" text-anchor="middle" font-size="12" fill="var(--slate)">% de cuotas contactadas, de mayor a menor riesgo</text>`;
+  s += `<line id="cruz" x1="0" x2="0" y1="${y(0)}" y2="${y(1)}" stroke="var(--ink)" stroke-width="1" visibility="hidden"/><rect id="zona" x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}" fill="transparent"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  const zona = svg.querySelector("#zona"), cruz = svg.querySelector("#cruz");
+  zona.addEventListener("mousemove", (e) => {
+    const b = svg.getBoundingClientRect(), fx = Math.max(0, Math.min(1, (e.clientX - b.left - M.l) / (W - M.l - M.r)));
+    cruz.setAttribute("x1", x(fx)); cruz.setAttribute("x2", x(fx)); cruz.setAttribute("visibility", "visible");
+    verTip(e, `<b>Contactando al ${Math.round(100 * fx)} %</b><br>` + SERIES.map((se) => { const q = se.pts.reduce((a, p) => Math.abs(p[0] - fx) < Math.abs(a[0] - fx) ? p : a); return `${esc(se.n)}: <b>${pc(q[1])}</b> de los atrasos`; }).join("<br>"));
+  });
+  zona.addEventListener("mouseleave", () => { cruz.setAttribute("visibility", "hidden"); ocultarTip(); });
+}
+const ro = new ResizeObserver(dibujar); ro.observe(fig);
+
+const hbar = (id, filas, max) => { $(id).innerHTML = filas.map(([n, val, color, txt]) => `<div class="hb"><span>${esc(n)}</span><div class="tr"><i style="width:${(100 * val / max).toFixed(1)}%;background:${color}"></i></div><span class="v num">${esc(txt)}</span></div>`).join(""); };
+hbar("#hb-60", [["Modelo", cModelo.contactos_para_capturar_60, "var(--accent)", pc(cModelo.contactos_para_capturar_60)],
+  ["Guía actual", cGuia.contactos_para_capturar_60, "var(--gris)", pc(cGuia.contactos_para_capturar_60)],
+  ["Al azar", cAzar.contactos_para_capturar_60, "var(--gris2)", pc(cAzar.contactos_para_capturar_60)]], 1);
+const op = r.operacion;
+hbar("#hb-nivel", [["Alto", op.tasa_por_nivel.ALTO, "var(--alto)", pc(op.tasa_por_nivel.ALTO)], ["Medio", op.tasa_por_nivel.MEDIO, "var(--medio)", pc(op.tasa_por_nivel.MEDIO)],
+  ["Bajo", op.tasa_por_nivel.BAJO, "var(--bajo)", pc(op.tasa_por_nivel.BAJO)], ["Promedio", r.datos.prueba.tasa_atraso, "var(--gris2)", pc(r.datos.prueba.tasa_atraso)]], 0.7);
+
+$("#valor-titulo").textContent = `Cada mes vencen unas ${v.cuotas_por_mes.toFixed(0)} cuotas y ${v.atrasos_por_mes.toFixed(0)} se atrasan más de 7 días (${L(v.lempiras_en_cuotas_atrasadas_mes)}). Esto es lo que se podría recuperar a tiempo:`;
+$("#t-valor").innerHTML = `<thead><tr><th>Si una llamada a tiempo evita…</th><th class="r">Atrasos evitados al mes</th><th class="r">Lempiras a tiempo al mes</th><th class="r">Atraso de más de 7 días</th></tr></thead><tbody>` +
+  v.escenarios.map((e) => `<tr class="${e.efectividad_supuesta === 0.25 ? "fuerte" : ""}"><td>${e.efectividad_supuesta === 0.1 ? "1 de cada 10" : e.efectividad_supuesta === 0.25 ? "1 de cada 4" : "4 de cada 10"} atrasos</td><td class="r num">${e.atrasos_evitados_mes.toFixed(0)}</td><td class="r num">${L(e.lempiras_que_llegan_a_tiempo_mes)}</td><td class="r num">${e.tasa_atraso_7d_antes} % → ${e.tasa_atraso_7d_despues} %</td></tr>`).join("") + "</tbody>";
+
+// ---------- Datos y método ----------
+const met = [["Modelo final", "Regresión logística", "Regresión logística (final)"], ["Bosque aleatorio", "Bosque aleatorio", "Bosque aleatorio"],
+  ["Intuición: atraso de la cuota anterior", "Intuición: atraso de la cuota anterior", "Regla: cuota anterior atrasada"],
+  ["Guía de riesgo actual (CrediSmart)", "Guía de riesgo actual (CrediSmart)", "Guía de riesgo actual"], ["Tasa por perfil laboral", "Tasa por perfil laboral", "Tasa por perfil laboral"]];
+$("#t-metodos").innerHTML = `<thead><tr><th>Método</th><th class="r">AUC</th><th class="r">IC 95 %</th><th class="r">Al 10 %</th><th class="r">Al 30 %</th></tr></thead><tbody>` +
+  met.map(([k, b, n], i) => { const x = r.metricas_prueba[k], ic = r.bootstrap.ic95[b].auc_roc; return `<tr class="${i === 0 ? "fuerte" : ""}"><td>${esc(n)}</td><td class="r num">${x.auc_roc.toFixed(3)}</td><td class="r num">${ic[0].toFixed(2)}–${ic[1].toFixed(2)}</td><td class="r num">${pc(x.ganancia_10)}</td><td class="r num">${pc(x.ganancia_30)}</td></tr>`; }).join("") + "</tbody>";
+$("#t-calidad").innerHTML = `<thead><tr><th>Error</th><th class="r">Sembrado</th><th class="r">Detectado</th></tr></thead><tbody>` +
+  D.calidad.map((c) => `<tr><td>${esc(c.error)}</td><td class="r num">${c.sembrado}</td><td class="r num">${c.detectado}</td></tr>`).join("") + "</tbody>";
+$("#nota-calidad").textContent = `Sin limpiar, ${D.impacto.sucio} de las etiquetas quedaban mal; con limpieza, ${D.impacto.limpio}. Los 2 pagos dobles de más son pagos legítimos que coincidieron en monto y fecha.`;
+const e = D.eda, t = (a, g) => a.find((z) => z.grupo === g).tasa;
+const HIP = [
+  ["ok", "Confirmada", "La cuota anterior es la mejor señal", `Si seguía sin pagar tres días antes: ${pc(t(e.H3.tasas, "Cuota anterior sin pagar"))} se atrasa; si estaba pagada: ${pc(t(e.H3.tasas, "Cuota anterior pagada"))}.`],
+  ["ok", "Confirmada", "Vencer antes del día de cobro duplica el atraso", `${pc(t(e.H2.tasas, "Vence 1-4 días antes del cobro"))} contra ${pc(t(e.H2.tasas, "Vence 0-3 días después del cobro"))} si vence justo después del cobro.`],
+  ["parcial", "Parcial", "Pesa la cuota frente al ingreso, no el monto", `Del cuartil de menor carga al de mayor carga: ${pc(t(e.H4.carga, "Q1 (baja)"))} → ${pc(t(e.H4.carga, "Q4 (alta)"))}. Pago semanal ${pc(t(e.H4.frecuencia, "WEEKLY"))}, mensual ${pc(t(e.H4.frecuencia, "MONTHLY"))}.`],
+  ["ok", "Confirmada, efecto pequeño", "El ingreso variable se atrasa más", `Agricultor o jornalero ${pc(t(e.H1.tasas, "AGRICULTOR_JORNALERO"))}, planilla ${pc(t(e.H1.tasas, "EMPLEADO_PLANILLA"))}. Con el historial en el modelo deja de aportar.`],
+  ["ok", "Confirmada", "La zona no aporta", "Parece importar en entrenamiento, pero no se sostiene en la prueba. Se excluye para no castigar a nadie por dónde vive."],
+];
+$("#hip").innerHTML = HIP.map(([k, a, b, c]) => `<li><span class="${k}">${esc(a)}</span><b>${esc(b)}</b><span class="muted">${esc(c)}</span></li>`).join("");
+$("#t-equidad").innerHTML = `<thead><tr><th>Variante</th><th class="r">AUC</th><th class="r">Al 30 %</th></tr></thead><tbody>` +
+  Object.entries(r.equidad).map(([k, x]) => `<tr><td>${esc(k)}</td><td class="r num">${x.auc_roc.toFixed(3)}</td><td class="r num">${pc(x.ganancia_30)}</td></tr>`).join("") + "</tbody>";
+$("#nota-equidad").textContent = "Zona y perfil laboral quedaron fuera del modelo final: quitarlos no empeora el resultado. No se usan sexo, edad ni datos parecidos.";
+}
+</script>
+</body>
+</html>

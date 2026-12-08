@@ -1,0 +1,66 @@
+# Parámetros del componente de ciencia de datos de CrediSmart.
+# Los valores marcados como SUPUESTO son iniciales razonables: se reemplazan por los reales del prestamista
+# sin tocar el código. Cambiar la semilla cambia los datos; con la misma semilla, siempre salen iguales.
+
+semilla: 2026
+
+ventana:
+  inicio: "2025-05-01"
+  corte_datos: "2026-10-31"     # último día con información (hoy, para el modelo)
+  inicio_prueba: "2026-05-01"   # 12 meses de entrenamiento, 6 de prueba
+
+clientes:
+  cantidad: 400
+  # Préstamos por cliente (SUPUESTO): probabilidad de 1, 2, 3 o 4 préstamos en la ventana.
+  prestamos_por_cliente: [0.42, 0.30, 0.17, 0.11]
+  perfiles:                     # SUPUESTO: mezcla de ocupaciones de la cartera
+    EMPLEADO_PLANILLA: 0.22
+    EMPLEADO_PUBLICO: 0.10
+    COMERCIANTE: 0.30
+    AGRICULTOR_JORNALERO: 0.23
+    TRANSPORTE_SERVICIOS: 0.15
+  zonas: [SAN_NICOLAS, SANTA_ROSA, SANTA_RITA, COPAN_RUINAS, OTRA_ZONA]
+
+prestamos:
+  monto_min: 3000
+  monto_max: 40000
+  frecuencias: {WEEKLY: 0.50, BIWEEKLY: 0.30, MONTHLY: 0.20}
+  cuotas: {WEEKLY: [4, 24], BIWEEKLY: [4, 12], MONTHLY: [3, 12]}
+  tasa_mensual_pct: [3.0, 8.0]  # interés plano; semanal = mensual/4, quincenal = mensual/2 (igual que CrediSmart)
+  prob_fiador: 0.30
+
+comportamiento:
+  # Efectos en escala logit sobre la probabilidad de pagar con más de 7 días de atraso (SUPUESTO).
+  intercepto: -3.50                # calibrado para que la tasa de atraso quede en el rango objetivo
+  perfil: {EMPLEADO_PLANILLA: 0.0, EMPLEADO_PUBLICO: -0.30, COMERCIANTE: 0.35, AGRICULTOR_JORNALERO: 0.60, TRANSPORTE_SERVICIOS: 0.40}
+  vence_antes_de_cobro: 0.65    # vence en los 4 días previos al día de cobro del cliente
+  vence_tras_cobro: -0.50       # vence en los 3 días siguientes al día de cobro
+  carga: 2.2                    # por cada punto de (cuota mensualizada / ingreso − 0.25)
+  frecuencia: {WEEKLY: 0.20, BIWEEKLY: 0.0, MONTHLY: -0.10}
+  fiador: -0.30
+  prestamo_previo_bien_pagado: -0.35
+  atraso_cuota_anterior: 0.90   # la cuota anterior del cliente se pagó con más de 7 días de atraso
+  diciembre_enero: 0.25
+  disciplina_sd: 0.85           # componente propio de cada cliente (aleatorio)
+  zona: 0.0                     # la zona NO tiene efecto directo (lo que H5 debe confirmar)
+  tasa_objetivo: [0.12, 0.20]
+
+suciedad:                       # errores sembrados a propósito (porcentajes sobre filas)
+  duplicados: 0.02
+  nulos_categorias: 0.04
+  categorias_inconsistentes: 0.08
+  pago_antes_desembolso: 0.006
+  montos_negativos: 0.003
+  pagos_dobles: 0.01
+  pagos_huerfanos: 0.003
+
+modelo:
+  horizonte_dias: 3             # se predice 3 días antes del vencimiento
+  umbral_atraso: 7              # atraso_7d = más de 7 días
+  niveles: {alto: 0.20, medio: 0.30}   # 20 % superior = alto; siguiente 30 % = medio
+  meta_auc: 0.70
+  meta_ganancia: {contacto: 0.30, captura: 0.60}
+
+valor:                          # supuestos para traducir el modelo a dinero y tiempo
+  minutos_por_contacto: 6
+  efectividad_contacto: [0.10, 0.25, 0.40]

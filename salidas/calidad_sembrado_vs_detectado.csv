@@ -1,0 +1,13 @@
+error,sembrado,detectado
+Clientes duplicados,8,8
+Préstamos duplicados,13,13
+Cuotas duplicadas,133,133
+Pagos duplicados (misma fila),128,128
+Nulos en zona,16,16
+Nulos en perfil laboral,16,16
+Nulos en ciclo de ingreso,16,16
+Categorías mal escritas,33,33
+Préstamos con monto negativo,2,2
+Pagos anteriores al desembolso,38,38
+Pagos registrados dos veces,62,64
+Pagos de préstamos inexistentes,19,19

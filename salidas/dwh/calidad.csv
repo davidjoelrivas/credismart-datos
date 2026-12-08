@@ -1,0 +1,17 @@
+medida,tabla,valor,detalle
+completitud,clientes.zona,96.08,% no nulo en origen; 96.0 % con valor real tras limpiar (resto = NO_REPORTADO)
+completitud,clientes.perfil_laboral,96.08,% no nulo en origen; 96.0 % con valor real tras limpiar (resto = NO_REPORTADO)
+completitud,clientes.ciclo_ingreso,96.08,% no nulo en origen; 96.0 % con valor real tras limpiar (resto = NO_REPORTADO)
+unicidad,clientes,8.0,duplicados en origen
+unicidad,clientes,0.0,duplicados tras limpiar
+validez,clientes,98.04,400 de 408 filas pasan las reglas
+unicidad,prestamos,13.0,duplicados en origen
+unicidad,prestamos,0.0,duplicados tras limpiar
+validez,prestamos,97.8,666 de 681 filas pasan las reglas
+unicidad,cuotas,133.0,duplicados en origen
+unicidad,cuotas,0.0,duplicados tras limpiar
+validez,cuotas,97.79,"6,647 de 6,797 filas pasan las reglas"
+unicidad,pagos,128.0,duplicados en origen
+unicidad,pagos,0.0,duplicados tras limpiar
+validez,pagos,95.9,"6,262 de 6,530 filas pasan las reglas"
+consistencia,todas,100.0,% de llaves foráneas con correspondencia tras limpiar

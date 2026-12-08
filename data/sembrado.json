@@ -1,0 +1,21 @@
+{
+  "categorias_inconsistentes": 33,
+  "nulos": {
+    "zona": 16,
+    "perfil_laboral": 16,
+    "ciclo_ingreso": 16
+  },
+  "prestamos_monto_negativo": [
+    198,
+    560
+  ],
+  "pagos_antes_desembolso": 38,
+  "pagos_dobles": 62,
+  "pagos_huerfanos": 19,
+  "duplicados": {
+    "clientes": 8,
+    "prestamos": 13,
+    "cuotas": 133,
+    "pagos": 128
+  }
+}

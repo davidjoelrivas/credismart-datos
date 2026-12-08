@@ -1,0 +1,201 @@
+{
+  "version": "riesgo-cuota-v1",
+  "objetivo": "P(cuota pagada con más de 7 días de atraso), calculada 3 días antes del vencimiento",
+  "variables_excluidas": [
+    "zona",
+    "perfil_laboral"
+  ],
+  "intercepto": -2.267666933988592,
+  "logaritmicas": [
+    {
+      "variable": "monto_cuota",
+      "media": 7.020927933308419,
+      "escala": 0.7596894648844058,
+      "coef": -0.1165402188330575
+    },
+    {
+      "variable": "cuotas_previas_total",
+      "media": 2.0123535980250837,
+      "escala": 0.9022564337295784,
+      "coef": -0.16349617123543375
+    },
+    {
+      "variable": "dias_atraso_promedio_previo",
+      "media": 0.8020208024054719,
+      "escala": 0.9250855121444117,
+      "coef": 0.01188979220874914
+    },
+    {
+      "variable": "dias_atraso_ultima_cuota",
+      "media": 0.4536143156091278,
+      "escala": 0.7874418792709998,
+      "coef": 0.24746227566710416
+    },
+    {
+      "variable": "atrasos_7d_previos",
+      "media": 0.4937962020116417,
+      "escala": 0.7479858485659872,
+      "coef": 0.11157228671519898
+    }
+  ],
+  "numericas": [
+    {
+      "variable": "tasa_mensual_pct",
+      "imputar": 5.0,
+      "media": 5.215545938748336,
+      "escala": 1.2712814242359325,
+      "coef": 0.004659101219411927
+    },
+    {
+      "variable": "num_cuotas",
+      "imputar": 11.0,
+      "media": 11.88598535286285,
+      "escala": 4.869551651169469,
+      "coef": 0.0016001729835018884
+    },
+    {
+      "variable": "proporcion_avance",
+      "imputar": 0.51085,
+      "media": 0.5333848368841545,
+      "escala": 0.2866287158510805,
+      "coef": 0.09471827648833031
+    },
+    {
+      "variable": "carga_relativa",
+      "imputar": 0.3033,
+      "media": 0.33796760985352864,
+      "escala": 0.18673814907793082,
+      "coef": 0.29158347677317487
+    },
+    {
+      "variable": "antiguedad_cliente_meses",
+      "imputar": 2.0,
+      "media": 3.1471371504660453,
+      "escala": 3.2053013146672487,
+      "coef": -0.12257783344150056
+    },
+    {
+      "variable": "prestamos_pagados_previos",
+      "imputar": 0.0,
+      "media": 0.4011318242343542,
+      "escala": 0.6343045490282858,
+      "coef": 0.10563362292046442
+    },
+    {
+      "variable": "prop_cuotas_a_tiempo",
+      "imputar": 0.8333333333333334,
+      "media": 0.7489733506675093,
+      "escala": 0.28632291300515833,
+      "coef": -0.09635524751844557
+    },
+    {
+      "variable": "prop_atrasos_7d_previos",
+      "imputar": 0.0,
+      "media": 0.10879423126315807,
+      "escala": 0.19673150141369655,
+      "coef": 0.11365795416261708
+    }
+  ],
+  "binarias": [
+    {
+      "variable": "tiene_fiador",
+      "media": 0.32639813581890814,
+      "escala": 0.4688948632186642,
+      "coef": -0.09171582873229597
+    },
+    {
+      "variable": "es_fin_de_mes",
+      "media": 0.09171105193075899,
+      "escala": 0.28861762746671005,
+      "coef": 0.009487269135687267
+    },
+    {
+      "variable": "vence_dic_ene",
+      "media": 0.1408122503328895,
+      "escala": 0.3478277741772171,
+      "coef": 0.12387703264300606
+    },
+    {
+      "variable": "cuota_en_semana_de_pago",
+      "media": 0.2699733688415446,
+      "escala": 0.44394565991559365,
+      "coef": -0.21311303406769017
+    },
+    {
+      "variable": "vence_antes_de_cobro",
+      "media": 0.15246338215712382,
+      "escala": 0.35946946916022593,
+      "coef": 0.06085722275088948
+    },
+    {
+      "variable": "cuota_anterior_pendiente",
+      "media": 0.19274300932090546,
+      "escala": 0.3944529651033527,
+      "coef": 0.8650659615186277
+    },
+    {
+      "variable": "sin_historial",
+      "media": 0.06657789613848203,
+      "escala": 0.24928955029093286,
+      "coef": -0.055303730048759187
+    }
+  ],
+  "categoricas": [
+    {
+      "variable": "frecuencia_pago",
+      "referencia": "MONTHLY",
+      "coef": {
+        "BIWEEKLY": 0.04317745580286318,
+        "MONTHLY": 0.0,
+        "WEEKLY": -0.05248914390272413
+      }
+    },
+    {
+      "variable": "ciclo_ingreso",
+      "referencia": "QUINCENAL",
+      "coef": {
+        "MENSUAL": 0.10868453916190383,
+        "NO_REPORTADO": 0.32219840719604015,
+        "QUINCENAL": 0.0,
+        "SEMANAL": 0.09032695404838856,
+        "VARIABLE": 0.012634122582325512
+      }
+    },
+    {
+      "variable": "rango_ingreso",
+      "referencia": "MEDIO",
+      "coef": {
+        "ALTO": 0.008770614879998851,
+        "BAJO": 0.06757631940271011,
+        "MEDIO": 0.0
+      }
+    },
+    {
+      "variable": "quincena",
+      "referencia": "1",
+      "coef": {
+        "1": 0.0,
+        "2": 0.025723712460399898
+      }
+    }
+  ],
+  "cortes_nivel": {
+    "alto": 0.1514,
+    "medio": 0.059
+  },
+  "metricas_prueba": {
+    "auc_roc": 0.8468,
+    "auc_pr": 0.5912,
+    "ganancia_10": 0.4423,
+    "ganancia_20": 0.7127,
+    "ganancia_30": 0.7718,
+    "ganancia_50": 0.862,
+    "brier": 0.0844,
+    "log_loss": 0.2907
+  },
+  "entrenado_con": {
+    "cuotas": 6008,
+    "desde": "2025-05-08",
+    "hasta": "2026-10-23"
+  }
+}

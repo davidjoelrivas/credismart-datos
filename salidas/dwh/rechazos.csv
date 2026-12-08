@@ -1,0 +1,442 @@
+tabla,llave,motivo,detalle
+clientes,161,DUPLICADO,Misma llave natural; se conserva el primer registro
+clientes,184,DUPLICADO,Misma llave natural; se conserva el primer registro
+clientes,219,DUPLICADO,Misma llave natural; se conserva el primer registro
+clientes,248,DUPLICADO,Misma llave natural; se conserva el primer registro
+clientes,63,DUPLICADO,Misma llave natural; se conserva el primer registro
+clientes,279,DUPLICADO,Misma llave natural; se conserva el primer registro
+clientes,156,DUPLICADO,Misma llave natural; se conserva el primer registro
+clientes,220,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,380,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,583,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,148,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,270,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,438,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,346,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,334,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,315,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,668,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,120,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,531,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,89,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,330,DUPLICADO,Misma llave natural; se conserva el primer registro
+prestamos,198,MONTO_NEGATIVO,Monto de capital cero o negativo
+prestamos,560,MONTO_NEGATIVO,Monto de capital cero o negativo
+cuotas,143|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,576|12,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,556|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,53|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,454|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,297|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,163|11,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,353|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,463|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,563|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,138|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,178|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,449|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,439|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,414|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,625|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,108|8,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,317|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,267|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,377|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,582|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,216|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,579|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,634|8,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,507|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,501|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,512|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,287|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,369|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,402|9,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,232|23,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,575|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,513|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,406|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,20|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,435|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,409|12,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,73|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,322|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,380|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,181|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,531|11,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,404|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,4|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,148|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,161|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,470|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,631|10,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,443|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,365|9,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,582|8,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,346|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,657|9,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,665|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,550|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,465|13,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,655|19,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,601|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,100|10,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,153|18,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,254|8,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,462|12,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,246|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,491|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,288|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,133|12,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,268|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,474|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,657|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,162|20,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,641|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,484|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,167|8,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,361|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,133|10,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,480|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,348|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,629|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,428|20,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,187|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,54|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,79|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,529|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,275|9,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,642|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,63|10,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,155|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,662|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,120|15,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,193|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,486|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,224|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,99|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,645|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,629|14,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,284|4,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,205|15,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,494|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,10|13,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,316|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,476|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,481|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,121|11,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,366|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,291|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,475|9,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,240|16,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,56|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,164|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,567|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,195|8,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,91|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,50|7,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,453|8,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,553|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,506|13,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,207|3,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,245|1,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,332|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,562|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,419|5,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,51|11,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,470|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,227|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,31|9,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,235|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,144|6,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,394|16,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,592|13,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,99|11,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,14|2,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,506|11,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,581|22,DUPLICADO,Misma llave natural; se conserva el primer registro
+cuotas,198|3,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|12,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|11,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|2,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|7,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|9,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|13,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,198|4,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,198|1,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|6,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|5,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|8,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|10,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,198|2,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|1,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|4,INTEGRIDAD,Préstamo inexistente o rechazado
+cuotas,560|3,INTEGRIDAD,Préstamo inexistente o rechazado
+pagos,5339,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5570,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2408,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5980,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,884,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,669,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4364,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4204,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5634,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1013,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3497,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5048,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,460,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4269,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5905,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2275,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1621,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2539,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2110,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,857,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5324,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5608,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4523,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2233,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5191,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1653,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5538,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4416,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1616,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4583,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1037,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1923,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1956,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5867,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3700,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,880,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3151,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1204,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4932,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3544,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2633,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2215,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3297,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4652,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2758,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1970,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3074,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,820,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1022,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3725,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2955,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2401,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2674,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,677,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4355,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2573,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,650,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1250,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5923,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4800,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1067,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5028,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3899,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,6184,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3095,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5804,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4386,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5755,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,6139,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2501,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1440,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4471,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2667,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1528,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,284,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4019,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2578,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4390,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2483,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4476,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4283,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1265,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1570,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3239,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4313,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2489,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,18,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5296,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1746,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,700,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5018,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2531,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5402,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3066,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4682,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1752,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5009,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,483,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1369,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2269,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2334,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4521,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,396,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3109,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1400,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,2129,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,385,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4388,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3946,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4219,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,339,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4743,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4414,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4081,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,683,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,568,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,994,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5341,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3075,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,664,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5870,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,3769,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,1734,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4359,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,5764,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4744,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4524,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,4494,DUPLICADO,Misma llave natural; se conserva el primer registro
+pagos,6384,INTEGRIDAD,Préstamo inexistente
+pagos,6397,INTEGRIDAD,Préstamo inexistente
+pagos,6391,INTEGRIDAD,Préstamo inexistente
+pagos,6389,INTEGRIDAD,Préstamo inexistente
+pagos,6386,INTEGRIDAD,Préstamo inexistente
+pagos,6399,INTEGRIDAD,Préstamo inexistente
+pagos,6385,INTEGRIDAD,Préstamo inexistente
+pagos,6394,INTEGRIDAD,Préstamo inexistente
+pagos,6390,INTEGRIDAD,Préstamo inexistente
+pagos,6401,INTEGRIDAD,Préstamo inexistente
+pagos,6387,INTEGRIDAD,Préstamo inexistente
+pagos,6393,INTEGRIDAD,Préstamo inexistente
+pagos,6402,INTEGRIDAD,Préstamo inexistente
+pagos,6398,INTEGRIDAD,Préstamo inexistente
+pagos,6400,INTEGRIDAD,Préstamo inexistente
+pagos,6392,INTEGRIDAD,Préstamo inexistente
+pagos,6395,INTEGRIDAD,Préstamo inexistente
+pagos,6396,INTEGRIDAD,Préstamo inexistente
+pagos,6388,INTEGRIDAD,Préstamo inexistente
+pagos,5195,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5191,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5189,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5204,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5203,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5202,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5199,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5201,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,1852,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5194,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5193,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5198,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,1850,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5190,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5200,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5192,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5197,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,1851,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,5196,PRESTAMO_RECHAZADO,Su préstamo se rechazó en la limpieza
+pagos,1638,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,6170,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,5748,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,4709,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,436,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,28,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,2371,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,4127,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1169,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,5912,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,4336,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,4893,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,3428,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,5155,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,16,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1552,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1418,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1334,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,168,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,2133,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,3405,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,959,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,3520,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1027,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,517,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,6134,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,512,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,3699,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,4573,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,2432,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,3829,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1665,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,4708,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,5641,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1426,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,2582,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,2629,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,6257,FECHA_INCOHERENTE,Pago anterior al desembolso
+pagos,1999,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,3811,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6322,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6323,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6324,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6325,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6326,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6327,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6328,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6329,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6330,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6331,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6332,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6333,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6334,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6335,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6336,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6337,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6338,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6339,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6340,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6341,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6342,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6343,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6344,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6345,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6346,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6347,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6348,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6349,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6350,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6351,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6352,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6353,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6354,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6355,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6356,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6357,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6358,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6359,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6360,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6361,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6362,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6363,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6364,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6365,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6366,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6367,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6368,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6369,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6370,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6371,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6372,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6373,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6374,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6375,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6376,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6377,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6378,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6379,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6380,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6381,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6382,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"
+pagos,6383,PAGO_DOBLE,"Mismo préstamo, monto y fecha que otro pago"

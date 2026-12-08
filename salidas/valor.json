@@ -1,0 +1,72 @@
+{
+  "periodo_prueba_meses": 5.7,
+  "cuotas_por_mes": 406.7,
+  "atrasos_por_mes": 61.7,
+  "lempiras_en_cuotas_atrasadas_mes": 84709.6,
+  "capacidad_de_contacto": 0.3,
+  "comparacion": [
+    {
+      "metodo": "Modelo (regresión logística)",
+      "atrasos_capturados_mes": 47.7,
+      "porcentaje_capturado": 77.2,
+      "lempiras_en_cuotas_atrasadas_capturadas_mes": 65632.8,
+      "contactos_para_capturar_60": 0.15
+    },
+    {
+      "metodo": "Guía de riesgo actual (CrediSmart)",
+      "atrasos_capturados_mes": 39.3,
+      "porcentaje_capturado": 63.7,
+      "lempiras_en_cuotas_atrasadas_capturadas_mes": 52669.24,
+      "contactos_para_capturar_60": 0.27
+    },
+    {
+      "metodo": "Intuición: cuota anterior",
+      "atrasos_capturados_mes": 48.5,
+      "porcentaje_capturado": 78.6,
+      "lempiras_en_cuotas_atrasadas_capturadas_mes": 66247.12,
+      "contactos_para_capturar_60": 0.17
+    },
+    {
+      "metodo": "Al azar",
+      "atrasos_capturados_mes": 19.8,
+      "porcentaje_capturado": 32.1,
+      "lempiras_en_cuotas_atrasadas_capturadas_mes": 27505.33,
+      "contactos_para_capturar_60": 0.58
+    }
+  ],
+  "escenarios": [
+    {
+      "efectividad_supuesta": 0.1,
+      "atrasos_evitados_mes": 4.8,
+      "lempiras_que_llegan_a_tiempo_mes": 6563.28,
+      "tasa_atraso_7d_antes": 15.2,
+      "tasa_atraso_7d_despues": 14.0,
+      "atrasos_evitados_extra_vs_guia_mes": 0.8
+    },
+    {
+      "efectividad_supuesta": 0.25,
+      "atrasos_evitados_mes": 11.9,
+      "lempiras_que_llegan_a_tiempo_mes": 16408.2,
+      "tasa_atraso_7d_antes": 15.2,
+      "tasa_atraso_7d_despues": 12.3,
+      "atrasos_evitados_extra_vs_guia_mes": 2.1
+    },
+    {
+      "efectividad_supuesta": 0.4,
+      "atrasos_evitados_mes": 19.1,
+      "lempiras_que_llegan_a_tiempo_mes": 26253.12,
+      "tasa_atraso_7d_antes": 15.2,
+      "tasa_atraso_7d_despues": 10.5,
+      "atrasos_evitados_extra_vs_guia_mes": 3.4
+    }
+  ],
+  "horas_ahorradas_mes_vs_azar_para_capturar_60": 17.5,
+  "supuestos": {
+    "minutos_por_contacto": 6,
+    "efectividad_contacto": [
+      0.1,
+      0.25,
+      0.4
+    ]
+  }
+}
